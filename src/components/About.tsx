@@ -124,6 +124,7 @@ export const About = () => {
               </button>
               <a
                 href="/My-Resume.pdf"
+                download="DEV VARSHNEY RESUME.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/40 px-6 py-3 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#F5F5F7] backdrop-blur-sm transition-colors hover:border-red-500 hover:text-red-400"
