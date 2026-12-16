@@ -1,107 +1,38 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useEffect, useState } from "react";
 
-interface PreloaderProps {
-  onComplete: () => void;
-}
-
-const Preloader = ({ onComplete }: PreloaderProps) => {
-  const preloaderRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
-  const percentRef = useRef<HTMLDivElement>(null);
+export const Preloader = () => {
+  const [done, setDone] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const tl = gsap.timeline();
-
-    tl.from(logoRef.current, {
-      scale: 0.6,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power3.out",
-    })
-      .to(progressBarRef.current, {
-        width: "100%",
-        duration: 1.8,
-        ease: "power2.out",
-      }, "-=0.2")
-      .to(
-        { value: 0 },
-        {
-          value: 100,
-          duration: 1.8,
-          ease: "power2.out",
-          onUpdate: function () {
-            if (percentRef.current) {
-              percentRef.current.textContent =
-                Math.round(this.targets()[0].value) + "%";
-            }
-          },
-        },
-        "-=1.8"
-      )
-      .to(preloaderRef.current, {
-        opacity: 0,
-        scale: 0.95,
-        duration: 0.8,
-        ease: "power3.inOut",
-        onComplete: () => {
-          onComplete();
-        },
-      }, "+=0.2");
-
+    const t1 = setTimeout(() => setDone(true), 1800);
+    const t2 = setTimeout(() => setHidden(true), 2300);
     return () => {
-      tl.kill();
+      clearTimeout(t1);
+      clearTimeout(t2);
     };
-  }, [onComplete]);
+  }, []);
+
+  if (hidden) return null;
 
   return (
     <div
-      ref={preloaderRef}
-      className="fixed inset-0 z-[300] flex items-center justify-center bg-black px-6"
+      aria-hidden="true"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050505] transition-opacity duration-500 ${
+        done ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
     >
-      <div className="w-full max-w-sm text-center">
-        <div ref={logoRef} className="mb-10">
-          <h1 className="text-3xl md:text-5xl font-light mb-4">
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent font-bold">
-              Dev Varshney
-            </span>
-          </h1>
-          <p className="text-base md:text-lg text-gray-400 font-medium tracking-wide">
-            Full Stack • Spring Boot • Backend Architect
-          </p>
-          <p className="text-xs text-gray-600 mt-3 italic opacity-80">
-            Initializing Professional Portfolio...
-          </p>
+      <div className="flex flex-col items-center gap-5 px-4 text-center">
+        <span className="font-display text-8xl sm:text-9xl font-black tracking-tighter text-red-500 drop-shadow-[0_0_32px_rgba(239,68,68,0.7)] animate-pulse">
+          DV
+        </span>
+        <div className="h-0.5 w-44 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full w-full origin-left bg-red-500 transition-transform duration-[1800ms] ease-out" />
         </div>
-
-        <div className="w-full space-y-6">
-          <div className="h-[2px] bg-gray-800 rounded-full overflow-hidden">
-            <div
-              ref={progressBarRef}
-              className="h-full bg-primary w-0 rounded-full shadow-[0_0_20px_rgba(var(--primary-rgb),0.6)]"
-            />
-          </div>
-
-          <div
-            ref={percentRef}
-            className="text-2xl font-mono text-primary font-bold"
-          >
-            0%
-          </div>
-        </div>
-      </div>
-
-      {/* Background Glow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse" />
-        <div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse"
-          style={{ animationDelay: "1.5s" }}
-        />
+        <p className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D1D5DB]">
+          FULL STACK AI &amp; iOS DEVELOPER
+        </p>
       </div>
     </div>
   );
 };
-
-export default Preloader;

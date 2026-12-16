@@ -1,5 +1,6 @@
 import { ArrowUp, Code2, Github, Linkedin, Mail, Phone } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
+import { Preloader } from "@/components/Preloader";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
@@ -11,6 +12,7 @@ import { Contact } from "@/components/Contact";
 const Index = () => {
   return (
     <div className="relative min-h-screen text-[#F5F5F7]">
+      <Preloader />
       <Navigation />
       <main className="relative z-10">
         <Hero />
