@@ -76,7 +76,9 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			fontFamily: {
-				sans: ['Inter', 'sans-serif']
+				sans: ['Commissioner', 'sans-serif'],
+				display: ['"Hubot Sans"', 'Commissioner', 'sans-serif'],
+				mono: ['"Red Hat Mono"', 'monospace'],
 			},
 			keyframes: {
 				'accordion-down': {

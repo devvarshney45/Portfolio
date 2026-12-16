@@ -1,159 +1,169 @@
 import {
-  GithubLogo,
-  DownloadSimple,
-  ArrowRight,
-  Terminal,
-} from "phosphor-react";
+  Award,
+  BookOpen,
+  Cloud,
+  Code2,
+  Coffee,
+  Download,
+  GraduationCap,
+  Heart,
+  Sparkles,
+  Users,
+} from "lucide-react";
 
-const About = () => {
-  const downloadResume = () => {
-    const link = document.createElement("a");
-    link.href = "/My-Resume.pdf";
-    link.download = "Dev-Varshney-Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+const infoCards = [
+  {
+    icon: GraduationCap,
+    title: "Academic Excellence",
+    line1: "B.Tech CSE at Ajay Kumar Garg Engineering College",
+    line2: "CGPA: 8.5/10 · Expected: May 2028",
+  },
+  {
+    icon: Users,
+    title: "Community Impact",
+    line1:
+      "Backend Developer at Team Conatus (AKGEC) & IIT Delhi Hackathon Finalist (Devcation 2026).",
+  },
+  {
+    icon: Award,
+    title: "Technical Expertise",
+    line1:
+      "Specializing in Spring Boot, Node.js, React, Apache Kafka, AWS & AI Agents for high-performance systems.",
+  },
+];
 
-
+export const About = () => {
   return (
-    <section id="about" className="py-24 px-6 bg-black/40">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-5 gap-16 items-center">
-          
-          {/* LEFT COLUMN: Actions */}
-          <div className="md:col-span-2 space-y-6 reveal reveal-left">
-            <h3 className="text-primary text-sm font-medium tracking-[0.3em] uppercase mb-8">Take Action</h3>
-            
-            <button
-              onClick={downloadResume}
-              className="w-full group flex items-center justify-between p-6 bg-primary text-white rounded-2xl hover:bg-primary/90 transition-all duration-300 shadow-xl shadow-primary/20"
-            >
-              <div className="flex items-center gap-4">
-                <DownloadSimple size={28} weight="bold" />
-                <div className="text-left">
-                  <div className="font-bold text-lg leading-tight">My Resume</div>
-                  <div className="text-xs text-white/70 italic">PDF Document</div>
-                </div>
-              </div>
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </button>
+    <section
+      id="about"
+      className="relative z-20 scroll-mt-20 border-t-2 border-red-500/50 bg-transparent pt-28 pb-10 sm:pt-32 sm:pb-12"
+    >
+      <div className="w-full px-4 sm:px-8">
+        {/* Top Left-Aligned Header */}
+        <div className="max-w-3xl mb-14 text-left">
+          <p className="font-mono-tech text-xs uppercase tracking-[0.26em] text-red-500">
+            01 // ABOUT ME
+          </p>
 
-            <a
-              href="https://github.com/devvarshney45"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full group flex items-center justify-between p-6 bg-gray-900 border border-gray-800 text-white rounded-2xl hover:border-primary/50 transition-all duration-300"
-            >
-              <div className="flex items-center gap-4">
-                <GithubLogo size={28} weight="bold" />
-                <div className="text-left">
-                  <div className="font-bold text-lg leading-tight">GitHub Profile</div>
-                  <div className="text-xs text-gray-500 italic">Open Source & Projects</div>
-                </div>
-              </div>
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </a>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl font-black uppercase tracking-tight text-[#F5F5F7]">
+            The Story <span className="text-red-500">Behind</span> the Code
+          </h2>
 
-            <div className="pt-8 grid grid-cols-3 gap-3">
-               <a
-                href="https://leetcode.com/u/devvarshney1/"
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#D1D5DB]">
+            A 3rd-year CSE student at AKGEC (CGPA 8.5) who ships production-grade
+            systems, leads engineering teams, and builds AI-powered products.
+          </p>
+        </div>
+
+        {/* Split Content: Left Cards & CTAs | Right Circular Portrait */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-7 max-w-xl space-y-5">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F7]">
+              Full-Stack AI Developer &amp;{" "}
+              <span className="text-[#A8AEBC]">Creative Problem Solver</span>
+            </h3>
+
+            <div className="space-y-4">
+              {infoCards.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={card.title}
+                    className="card-3d-tilt rounded-2xl border border-white/15 bg-black/25 p-5 backdrop-blur-md flex items-start gap-4"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 text-red-400">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-display text-base font-bold text-[#F5F5F7]">
+                        {card.title}
+                      </h4>
+                      <p className="mt-1 text-xs sm:text-sm text-[#D1D5DB]">
+                        {card.line1}
+                      </p>
+                      {card.line2 && (
+                        <p className="mt-0.5 font-mono-tech text-[11px] text-[#A8AEBC]">
+                          {card.line2}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Small Trait Pills */}
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#D1D5DB] backdrop-blur-sm">
+                <Coffee className="h-3.5 w-3.5 text-red-400" />
+                Always exploring
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#D1D5DB] backdrop-blur-sm">
+                <BookOpen className="h-3.5 w-3.5 text-red-400" />
+                Continuous learner
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#D1D5DB] backdrop-blur-sm">
+                <Heart className="h-3.5 w-3.5 text-red-400" />
+                Passionate builder
+              </span>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  document
+                    .getElementById("contact")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 font-mono-tech text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(220,38,38,0.45)] transition-transform hover:scale-105"
+              >
+                <span>Let&apos;s Connect &gt;</span>
+              </button>
+              <a
+                href="/My-Resume.pdf"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-gray-900/50 rounded-xl border border-gray-800 hover:border-primary/50 transition-all group text-center"
-               >
-                  <div className="text-primary font-bold text-lg leading-none group-hover:scale-110 transition-transform">168+</div>
-                  <div className="text-[9px] text-gray-500 uppercase tracking-wider mt-2">LeetCode</div>
-               </a>
-               <a
-                href="https://www.codechef.com/users/dev045"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-gray-900/50 rounded-xl border border-gray-800 hover:border-primary/50 transition-all group text-center"
-               >
-                  <div className="text-primary font-bold text-lg leading-none group-hover:scale-110 transition-transform">Active</div>
-                  <div className="text-[9px] text-gray-500 uppercase tracking-wider mt-2">CodeChef</div>
-               </a>
-               <div className="p-3 bg-gray-900/50 rounded-xl border border-gray-800 text-center">
-                  <div className="text-primary font-bold text-lg leading-none">8.5</div>
-                  <div className="text-[9px] text-gray-500 uppercase tracking-wider mt-2">CGPA</div>
-               </div>
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/40 px-6 py-3 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#F5F5F7] backdrop-blur-sm transition-colors hover:border-red-500 hover:text-red-400"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Resume</span>
+              </a>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Senior-Level Content */}
-          <div className="md:col-span-3 space-y-6 reveal reveal-right">
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-light text-white leading-tight">
-              Backend Focused <br />
-              <span className="text-primary font-medium italic">Full Stack Developer</span>
-            </h2>
-            
-            <div className="w-12 md:w-16 h-1 bg-primary rounded-full mb-6 md:mb-8" />
-
-            <div className="space-y-6 text-gray-400 text-lg leading-relaxed">
-              <p>
-                I am a 3rd-year B.Tech Student at <span className="text-white font-medium">AKGEC Ghaziabad</span>, 
-                currently pushing the boundaries of fintech architecture as a <span className="text-white font-medium">Full Stack Intern @ Swayamfin</span>. 
-                I specialize in building secure, scalable backends with <strong>Spring Boot</strong> and <strong>Node.js</strong>.
-              </p>
-              
-              <p>
-                My journey includes being a <strong>Payment AI Agent Arena Finalist</strong> and an <strong>IIT Delhi Hackathon Finalist</strong>. I scale applications using 
-                <strong>AWS infrastructure</strong> and maintain high security standards (RBI compliance).
-              </p>
-
-              <p>
-                As a passionate <span className="text-white font-medium">Competitive Programmer</span> 
-                and <span className="text-white font-medium">Open Source contributor</span>, I solve complex 
-                algorithmic problems and contribute to real-world software on GitHub daily.
-              </p>
-            </div>
-
-            {/* Achievements - Premium Animated Block */}
-            <div className="mt-8 pt-8 border-t border-gray-800/50">
-              <h4 className="text-white font-medium mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                Key Achievements
-              </h4>
-              <div className="space-y-3">
-                <a 
-                  href="https://drive.google.com/file/d/1aMBUfZyLTLucAqCdr07zRA4rGYF-e0Ta/view?usp=drivesdk" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between p-4 bg-gray-900/40 border border-gray-800 rounded-xl hover:border-primary/40 hover:bg-gray-800/50 transition-all duration-300 reveal reveal-bottom"
-                >
-                  <div className="flex flex-col">
-                    <span className="text-white font-medium group-hover:text-primary transition-colors">Payment AI Agent Arena – Finalist</span>
-                    <span className="text-xs text-gray-500 mt-1">View Certificate</span>
-                  </div>
-                  <ArrowRight size={16} className="text-gray-600 group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                </a>
-                
-                <a 
-                  href="#" 
-                  className="group flex items-center justify-between p-4 bg-gray-900/40 border border-gray-800 rounded-xl hover:border-primary/40 hover:bg-gray-800/50 transition-all duration-300 reveal reveal-bottom reveal-delay-1"
-                >
-                  <div className="flex flex-col">
-                    <span className="text-white font-medium group-hover:text-primary transition-colors">IIT Delhi Hackathon Finalist (Devcation 2026)</span>
-                    <span className="text-xs text-gray-500 mt-1">Led a 4-member team building GraphGuardians</span>
-                  </div>
-                  <ArrowRight size={16} className="text-gray-600 group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                </a>
+          {/* Right Column: Bigger Circular Portrait flush right with crimson/obsidian background match */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end lg:-mt-16">
+            <div className="relative flex h-80 w-80 sm:h-[420px] sm:w-[420px] items-center justify-center">
+              {/* Outer Orbit Ring */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full border border-red-500/40 animate-pulse"
+              />
+              {/* Circular Photo with Crimson/Black Flow Match */}
+              <div className="relative h-72 w-72 sm:h-[380px] sm:w-[380px] overflow-hidden rounded-full border-2 border-red-500/60 bg-black/80 shadow-[0_0_70px_rgba(220,38,38,0.35)]">
+                <img
+                  src="/about-photo.jpg"
+                  alt="Dev Varshney"
+                  className="h-full w-full object-cover object-top brightness-95 contrast-110"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-tr from-black/70 via-transparent to-red-600/25 mix-blend-multiply"
+                />
               </div>
-            </div>
 
-            <div className="flex flex-wrap gap-x-8 gap-y-4 pt-4 border-t border-gray-800/50">
-              <div className="flex items-center gap-3">
-                <Terminal size={20} className="text-primary" />
-                <span className="text-sm font-medium text-gray-300">Spring Boot / Java</span>
+              {/* Floating Tech Badges */}
+              <div className="absolute right-2 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-[#F5F5F7] backdrop-blur-md shadow-lg">
+                <Code2 className="h-4 w-4 text-red-400" />
               </div>
-              <div className="flex items-center gap-3">
-                <Terminal size={20} className="text-primary" />
-                <span className="text-sm font-medium text-gray-300">AWS / Linux</span>
+              <div className="absolute -left-2 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 font-mono-tech text-xs font-bold text-red-400 backdrop-blur-md shadow-lg">
+                {"{}"}
               </div>
-              <div className="flex items-center gap-3">
-                <Terminal size={20} className="text-primary" />
-                <span className="text-sm font-medium text-gray-300">PostgreSQL / MongoDB</span>
+              <div className="absolute bottom-4 left-8 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-[#F5F5F7] backdrop-blur-md shadow-lg">
+                <Cloud className="h-4 w-4 text-red-400" />
               </div>
             </div>
           </div>
@@ -162,5 +172,3 @@ const About = () => {
     </section>
   );
 };
-
-export default About;
